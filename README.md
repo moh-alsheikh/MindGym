@@ -4,6 +4,16 @@ An original, offline-first brain-training app with 36 games, six cognitive categ
 
 This repository is the development handoff of version 4.1. The native host source and gameplay are from the existing installer. The build separates the HTML template, styling, app logic and content banks, then bundles them into the same self-contained HTML. There are no npm runtime dependencies.
 
+<div dir="rtl">
+
+## نظرة عامة
+
+تطبيق MindGym Plus هو تطبيق أصلي ثنائي اللغة (العربية والإنجليزية) لألعاب تدريب الذهن، يعمل دون اتصال بالإنترنت كملف HTML5 واحد أو كتطبيق أصلي على نظام macOS.
+
+يضم التطبيق 36 لعبة ضمن ست فئات: الذاكرة والانتباه والمنطق والسرعة والرياضيات واللغة، مع ثمانية مستويات صعوبة متكيفة وتمارين يومية، وحفظ التقدم محليًا مع إمكانية النسخ الاحتياطي والاستعادة، ودعم اتجاه الكتابة من اليمين إلى اليسار. وتعبّر النتائج عن الأداء داخل الألعاب فقط، وليست قياسًا لمعدل الذكاء أو تقييمًا طبيًا.
+
+</div>
+
 ## Quick start
 
 Requirements for development: Git and Node.js 18+ (use a supported Node version compatible with your macOS; check your existing installation). Native macOS installation additionally requires Apple Command Line Tools and a macOS SDK. The minimum target is macOS 10.15 Catalina, not yet verified on a real Catalina machine.
