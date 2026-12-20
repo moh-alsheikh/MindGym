@@ -1,0 +1,13 @@
+{
+  "name": "mindgym-plus",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Offline-first bilingual cognitive mini-game platform with a native macOS host",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node tests/offline-smoke.cjs dist/MindGym.html && node tests/package-check.cjs",
+    "package:mac": "npm run build && node scripts/package-macos.mjs",
+    "install:mac": "npm run package:mac && bash \"dist/MindGym Mac Installer/Install MindGym.command\""
+  }
+}

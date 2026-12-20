@@ -1,0 +1,42 @@
+name: MindGym CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run package:mac
+      - run: bash -n "dist/MindGym Mac Installer/Install MindGym.command"
+  native-compile:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            deployment: '10.15'
+          - arch: arm64
+            deployment: '11.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run package:mac
+      - name: Compile native host for ${{ matrix.arch }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/MindGym Plus.app/Contents/MacOS" "$RUNNER_TEMP/MindGym Plus.app/Contents/Resources"
+          cp native/macos/Resources/Info.plist "$RUNNER_TEMP/MindGym Plus.app/Contents/"
+          cp native/macos/Resources/MindGym.icns dist/MindGym.html "$RUNNER_TEMP/MindGym Plus.app/Contents/Resources/"
+          xcrun --sdk macosx clang -arch ${{ matrix.arch }} -mmacosx-version-min=${{ matrix.deployment }} -fobjc-arc -fblocks -Os native/macos/Resources/MindGym.m -framework Cocoa -framework WebKit -o "$RUNNER_TEMP/MindGym Plus.app/Contents/MacOS/MindGym"
+          plutil -lint "$RUNNER_TEMP/MindGym Plus.app/Contents/Info.plist"
+          codesign --force --sign - "$RUNNER_TEMP/MindGym Plus.app"
+          codesign --verify --strict "$RUNNER_TEMP/MindGym Plus.app"
+          file "$RUNNER_TEMP/MindGym Plus.app/Contents/MacOS/MindGym"

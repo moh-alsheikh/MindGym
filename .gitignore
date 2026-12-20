@@ -1,0 +1,20 @@
+# Reproducible output, dependencies and local tools
+dist/
+node_modules/
+*.app/
+*.zip
+*.dmg
+.DS_Store
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
+!.env.example
+*.log
+# Private user progress / exports
+progress.json
+progress-*.json
+MindGym-backup*.json
+# Local agent state, not shared project instructions
+.claude/settings.local.json
+.codex/

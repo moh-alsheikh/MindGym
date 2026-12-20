@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>MindGym Plus</string>
+<key>CFBundleDisplayName</key><string>MindGym Plus</string>
+<key>CFBundleIdentifier</key><string>local.mindgym.plus</string>
+<key>CFBundleExecutable</key><string>MindGym</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleVersion</key><string>4.1.0</string>
+<key>CFBundleShortVersionString</key><string>4.1</string>
+<key>LSMinimumSystemVersion</key><string>10.15</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>CFBundleIconFile</key><string>MindGym.icns</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.education</string>
+</dict></plist>

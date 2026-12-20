@@ -1,0 +1,13 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync('dist/MindGym.html','utf8');
+assert(!html.includes('BUILD:CONTENT_BANKS'));
+assert(!html.includes('BUILD:APP'));
+assert(!html.includes('BUILD:STYLES'));
+assert(!/<script[^>]+src\s*=|<link[^>]+rel\s*=\s*["']stylesheet/i.test(html),'Unexpected external dependency');
+assert(html.includes('window.__mgDesktopState'));
+assert(html.includes('window.__mgRestore'));
+assert(html.includes('mindgym-desktop-plus-v1'));
+assert(fs.existsSync('native/macos/Resources/MindGym.icns'));
+assert(fs.existsSync('native/macos/Resources/MindGym.m'));
+assert(fs.readFileSync('native/macos/Resources/Info.plist','utf8').includes('<string>10.15</string>'));
+console.log('PASS: single-file build, native bridge hooks, storage key, and platform assets present.');
